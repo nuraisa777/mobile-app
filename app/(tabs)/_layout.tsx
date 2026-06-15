@@ -1,35 +1,54 @@
-import { Tabs } from 'expo-router';
 import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Tabs } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
+        tabBarActiveTintColor: '#0984e3',
+        headerShown: false, // Hides the double header at the top
+        tabBarStyle: {
+          height: 60,
+          paddingBottom: 10,
+        },
       }}>
+      
+      {/* 1. HOME TAB - VISIBLE */}
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) => <Ionicons name="home" size={24} color={color} />,
         }}
       />
+
+      {/* 2. STOCKS TAB - VISIBLE (Make sure this file is named 'two.tsx') */}
       <Tabs.Screen
-        name="explore"
+        name="two"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Stocks',
+          tabBarIcon: ({ color }) => <Ionicons name="cube" size={24} color={color} />,
         }}
       />
+
+      {/* --- HIDDEN ROUTES --- */}
+      {/* These stay in the folder so they work, but they don't show at the bottom */}
+
+      <Tabs.Screen
+        name="scanner"
+        options={{
+          href: null,
+        }}
+      />
+
+      <Tabs.Screen
+        name="review"
+        options={{
+          href: null,
+        }}
+      />
+
     </Tabs>
   );
 }
